@@ -145,9 +145,21 @@ export const taskProperties: INodeProperties[] = [
 				},
 			},
 			{
+				name: 'Get All',
+				value: 'getAllFromAllProjects',
+				description: 'Get all tasks from all projects',
+				action: 'Get all tasks',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '/tasks',
+					},
+				},
+			},
+			{
 				name: 'Get Many',
 				value: 'getAll',
-				description: 'Get many tasks',
+				description: 'Get many tasks from a project',
 				action: 'Get many tasks',
 				routing: {
 					request: {
@@ -320,6 +332,110 @@ export const taskProperties: INodeProperties[] = [
 		},
 		default: '',
 		required: true,
+	},
+	{
+		displayName: 'Filters',
+		name: 'taskFilters',
+		type: 'collection',
+		placeholder: 'Add Filter',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['task'],
+				operation: ['getAll', 'getAllFromAllProjects'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Filter Query',
+				name: 'filter',
+				type: 'string',
+				default: '',
+				description:
+					'Filter tasks using Vikunja filter syntax (e.g., "done = false", "priority >= 3"). See Vikunja filter documentation for details.',
+				routing: {
+					send: {
+						type: 'query',
+						property: 'filter',
+					},
+				},
+			},
+			{
+				displayName: 'Page',
+				name: 'page',
+				type: 'number',
+				default: 1,
+				description: 'The page number for pagination',
+				routing: {
+					send: {
+						type: 'query',
+						property: 'page',
+					},
+				},
+			},
+			{
+				displayName: 'Per Page',
+				name: 'perPage',
+				type: 'number',
+				default: 50,
+				description: 'The number of tasks per page (max depends on server configuration)',
+				routing: {
+					send: {
+						type: 'query',
+						property: 'per_page',
+					},
+				},
+			},
+			{
+				displayName: 'Search',
+				name: 'search',
+				type: 'string',
+				default: '',
+				description: 'Search tasks by title',
+				routing: {
+					send: {
+						type: 'query',
+						property: 's',
+					},
+				},
+			},
+			{
+				displayName: 'Sort By',
+				name: 'sortBy',
+				type: 'string',
+				default: '',
+				description: 'The field to sort by (e.g., "due_date", "priority", "created")',
+				routing: {
+					send: {
+						type: 'query',
+						property: 'sort_by',
+					},
+				},
+			},
+			{
+				displayName: 'Order By',
+				name: 'orderBy',
+				type: 'options',
+				options: [
+					{
+						name: 'Ascending',
+						value: 'asc',
+					},
+					{
+						name: 'Descending',
+						value: 'desc',
+					},
+				],
+				default: 'asc',
+				description: 'Sort order (ascending or descending)',
+				routing: {
+					send: {
+						type: 'query',
+						property: 'order_by',
+					},
+				},
+			},
+		],
 	},
 	{
 		displayName: 'Additional Fields',
