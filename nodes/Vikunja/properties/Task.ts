@@ -334,6 +334,26 @@ export const taskProperties: INodeProperties[] = [
 		required: true,
 	},
 	{
+		displayName: 'Limit',
+		name: 'limit',
+		type: 'number',
+		default: 250,
+		description:
+			'Maximum number of tasks to return per request. Sent as per_page; many servers allow up to 250 or more.',
+		displayOptions: {
+			show: {
+				resource: ['task'],
+				operation: ['getAll', 'getAllFromAllProjects'],
+			},
+		},
+		routing: {
+			send: {
+				type: 'query',
+				property: 'per_page',
+			},
+		},
+	},
+	{
 		displayName: 'Filters',
 		name: 'taskFilters',
 		type: 'collection',
@@ -365,24 +385,11 @@ export const taskProperties: INodeProperties[] = [
 				name: 'page',
 				type: 'number',
 				default: 1,
-				description: 'The page number for pagination',
+				description: 'The page number for pagination (use with Limit to fetch more tasks)',
 				routing: {
 					send: {
 						type: 'query',
 						property: 'page',
-					},
-				},
-			},
-			{
-				displayName: 'Per Page',
-				name: 'perPage',
-				type: 'number',
-				default: 50,
-				description: 'The number of tasks per page (max depends on server configuration)',
-				routing: {
-					send: {
-						type: 'query',
-						property: 'per_page',
 					},
 				},
 			},
